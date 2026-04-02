@@ -1,0 +1,25 @@
+<h1>Welcome to CRM System</h1>
+
+<h3>Your Leads</h3>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+    </tr>
+
+    {% for lead in leads %}
+    <tr>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.email }}</td>
+        <td>{{ lead.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No leads available</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'add_lead' %}">Add New Lead</a>

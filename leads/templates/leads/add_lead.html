@@ -1,0 +1,18 @@
+<h2>Add Lead</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    
+    Status:
+    <select name="status">
+        <option value="new">New</option>
+        <option value="contacted">Contacted</option>
+        <option value="lost">Lost</option>
+    </select><br><br>
+
+    <button type="submit">Save</button>
+</form>
+

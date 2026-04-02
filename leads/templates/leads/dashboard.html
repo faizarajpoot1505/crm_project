@@ -1,0 +1,23 @@
+<h2>Leads Dashboard</h2>
+
+<a href="{% url 'add_lead' %}">Add Lead</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+    </tr>
+
+    {% for lead in leads %}
+    <tr>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.email }}</td>
+        <td>{{ lead.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No leads found</td>
+    </tr>
+    {% endfor %}
+</table>
