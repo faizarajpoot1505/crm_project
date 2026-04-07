@@ -27,11 +27,11 @@ class Lead(models.Model):
 @receiver(pre_save, sender=Lead)
 def restrict_lead_assignment(sender, instance, **kwargs):
     if instance.assigned_to and instance.assigned_to.tenant != instance.tenant:
-        raise ValueError("Cannot assign lead to user outside tenant") 
+        raise ValueError("User must belong to same tenant") 
 
 class Deal(models.Model):
     tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE)
-    lead = models.ForeignKey(Lead, on_delete=models.CASCADE, related_name='leads_deals') 
+    lead = models.ForeignKey(Lead, on_delete=models.CASCADE, related_name='leads') 
     stage_choices = [
         ('proposal', 'Proposal'),
         ('negotiation', 'Negotiation'),

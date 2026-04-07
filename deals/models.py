@@ -9,12 +9,14 @@ class Deal(models.Model):
         ('closed_won', 'Closed Won'),
         ('closed_lost', 'Closed Lost'),
     ]
-
-    lead = models.ForeignKey(Lead, on_delete=models.CASCADE, related_name='deals_deals')
+    lead = models.ForeignKey(Lead, on_delete=models.CASCADE, related_name='deals')
     stage = models.CharField(max_length=20, choices=STAGES)
     actual_close_date = models.DateField(null=True, blank=True)
 
-    def clean(self):
-        allowed_flow = ['proposal', 'negotiation', 'closed_won', 'closed_lost']
-        
+    def __str__(self):
+        return f"{self.lead.name} - {self.stage}"
+    
+    
+    
+
         

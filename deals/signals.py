@@ -8,12 +8,9 @@ def deal_logic(sender, instance, **kwargs):
 
     if instance.pk:
         old = Deal.objects.get(pk=instance.pk)
-
-        # closed won
-        if instance.stage == 'closed_won':
+        if instance.stage == 'closed_won' and old.stage != 'closed_won':
             instance.actual_close_date = date.today()
-
-        # closed lost
-        if instance.stage == 'closed_lost':
+            
+        if instance.stage == 'closed_lost' and old.stage != 'closed_lost':
             instance.lead.status = 'lost'
             instance.lead.save()
