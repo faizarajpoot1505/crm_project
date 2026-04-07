@@ -5,7 +5,6 @@ from datetime import date
 
 @receiver(pre_save, sender=Deal)
 def deal_logic(sender, instance, **kwargs):
-
     if instance.pk:
         old = Deal.objects.get(pk=instance.pk)
         if instance.stage == 'closed_won' and old.stage != 'closed_won':

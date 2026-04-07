@@ -7,7 +7,6 @@ class Tenant(models.Model):
         ('pro', 'Pro'),
         ('enterprise', 'Enterprise'),
     ]
-
     name = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
     is_active = models.BooleanField(default=True)
